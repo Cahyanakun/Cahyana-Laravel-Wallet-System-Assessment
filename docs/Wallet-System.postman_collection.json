@@ -1,0 +1,351 @@
+{
+  "info": {
+    "_postman_id": "d661ff3f-ef66-4042-af2a-51cc3372c1df",
+    "name": "Wallet-System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51747362",
+    "_collection_link": "https://go.postman.co/collection/51747362-d661ff3f-ef66-4042-af2a-51cc3372c1df?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Deposit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"user_id\": 1,\n    \"amount\": 500.00,\n    \"reference_id\": \"DEP-0013\",\n    \"description\": \"deposit\"\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/deposit",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "deposit"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://127.0.0.1:8000/api/deposit \\\n  -H \"Accept: application/json\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"user_id\": 1,\n    \"amount\": 500.00,\n    \"reference_id\": \"DEP-001\",\n    \"description\": \"Initial deposit for testing\"\n  }'\n"
+      },
+      "response": [
+        {
+          "name": "Deposit",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"user_id\": 1,\n    \"amount\": 500.00,\n    \"reference_id\": \"DEP-0013\",\n    \"description\": \"deposit\"\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/deposit",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "deposit"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.5.0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 28 Apr 2026 09:54:56 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"success\": true,\n    \"message\": \"Deposit successful.\",\n    \"data\": {\n        \"wallet\": {\n            \"id\": 1,\n            \"user_id\": 1,\n            \"balance\": 900,\n            \"created_at\": \"2026-04-28T09:16:19.000000Z\",\n            \"updated_at\": \"2026-04-28T09:54:56.000000Z\"\n        },\n        \"transaction\": {\n            \"wallet_id\": 1,\n            \"type\": \"deposit\",\n            \"amount\": 500,\n            \"balance_before\": \"400.00\",\n            \"balance_after\": 900,\n            \"reference_id\": \"DEP-0013\",\n            \"description\": \"deposit\",\n            \"updated_at\": \"2026-04-28T09:54:56.000000Z\",\n            \"created_at\": \"2026-04-28T09:54:56.000000Z\",\n            \"id\": 7\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get Balance",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/balance?user_id=1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "balance"
+          ],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET \"http://127.0.0.1:8000/api/balance?user_id=1\" \\\n  -H \"Accept: application/json\"\n"
+      },
+      "response": [
+        {
+          "name": "Get Balance",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/balance?user_id=1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "balance"
+              ],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.5.0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 28 Apr 2026 09:55:40 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"success\": true,\n    \"message\": \"Balance retrieved successfully.\",\n    \"data\": {\n        \"balance\": \"5000000900.00\"\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Withdraw",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"user_id\": 1,\n    \"amount\": 1500.00,\n    \"reference_id\": \"WD-001\",\n    \"description\": \"withdraw\"\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/withdraw",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "withdraw"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://127.0.0.1:8000/api/withdraw \\\n  -H \"Accept: application/json\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"user_id\": 1,\n    \"amount\": 150.00,\n    \"reference_id\": \"WD-001\",\n    \"description\": \"Paying for subscription\"\n  }'\n"
+      },
+      "response": [
+        {
+          "name": "Withdraw",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"user_id\": 1,\n    \"amount\": 100.00,\n    \"reference_id\": \"WD-001\",\n    \"description\": \"withdraw\"\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/withdraw",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "withdraw"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.5.0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 28 Apr 2026 09:55:47 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"success\": true,\n    \"message\": \"Withdrawal successful.\",\n    \"data\": {\n        \"wallet\": {\n            \"id\": 1,\n            \"user_id\": 1,\n            \"balance\": 5000000800,\n            \"created_at\": \"2026-04-28T09:16:19.000000Z\",\n            \"updated_at\": \"2026-04-28T09:55:47.000000Z\"\n        },\n        \"transaction\": {\n            \"wallet_id\": 1,\n            \"type\": \"withdraw\",\n            \"amount\": 100,\n            \"balance_before\": \"5000000900.00\",\n            \"balance_after\": 5000000800,\n            \"reference_id\": \"WD-001\",\n            \"description\": \"withdraw\",\n            \"updated_at\": \"2026-04-28T09:55:47.000000Z\",\n            \"created_at\": \"2026-04-28T09:55:47.000000Z\",\n            \"id\": 9\n        }\n    }\n}"
+        }
+      ]
+    }
+  ]
+}
